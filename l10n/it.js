@@ -92,11 +92,20 @@ OC.L10N.register(
     "Could not copy the URL, please copy manually" : "Impossibile copiare l'URL, copialo manualmente:",
     "Server address" : "Indirizzo del server",
     "Use this link to connect your apps and desktop client to this server:" : "Usa questo collegamento per connettere le tue applicazioni e il client desktop a questo server:",
+    "Refined design, optimized performance" : "Design raffinato, prestazioni ottimizzate",
+    "… and many more improvements in all apps!" : "... e molti altri miglioramenti in tutte le app!",
+    "Experience the brand new Nextcloud Hub!" : "Prova il nuovissimo Nextcloud Hub!",
     "Get to know the new features of Hub {version}" : "Scopri le nuove funzionalità di Hub {version}",
     "What's new?" : "Cosa c'è di nuovo?",
     "Nextcloud on all your devices" : "Nextcloud in tutti i tuoi dispositivi",
     "Nextcloud Hub {version}" : "Nextcloud Hub {version}",
     "Share on social media" : "Condividi nei social",
-    "Get started!" : "Cominciamo!"
+    "Get started!" : "Cominciamo!",
+    "Empowering developers with an open platform" : "Offrire agli sviluppatori una piattaforma aperta",
+    "Your choice: Nextcloud Office powered by Collabora or Euro-Office" : "A te la scelta: Nextcloud Office con tecnologia Collabora o Euro-Office.",
+    "Delegate calendars, meetings and mail boxes for better collaboration" : "Delega calendari, riunioni e caselle di posta per una migliore collaborazione",
+    "Gantt charts, dependencies & more in Nextcloud Deck" : "Diagrammi di Gantt, dipendenze e altro ancora in Nextcloud Deck",
+    "More agency: let the Assistant work for you across files, emails, forms, and more" : "Maggiore autonomia: lascia che l'Assistente lavori per te su file, email, moduli e altro ancora",
+    "Pexip, Matrix, and more updates in integrations" : "Pexip, Matrix e altri aggiornamenti sulle integrazioni"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");
