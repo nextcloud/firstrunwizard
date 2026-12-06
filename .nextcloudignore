@@ -10,11 +10,13 @@
 /.php-cs-fixer.dist.php
 /.tx
 /eslint.config.js
+/l10n/.gitignore
 /l10n/.gitkeep
 /node_modules
 /psalm.xml
 /README.md
 /rector.php
+/REUSE.toml
 /src
 /stylelint.config.cjs
 /tests
