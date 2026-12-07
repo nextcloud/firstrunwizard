@@ -12,7 +12,7 @@ OC.L10N.register(
     "App recommendation: Contacts" : "App-Empfehlung: Kontakte",
     "Keep your colleagues and friends in one place without leaking their private info." : "Halten Sie die Kontakte zu Ihren Kollegen und Freunde an einem Ort zusammen, ohne ihre privaten Daten zu verlieren.",
     "App recommendation: Mail" : "App-Empfehlung: Mail",
-    "Simple email app nicely integrated with Files, Contacts and Calendar." : "Einfache E-Mail App mit super integrierter Dateiverwaltung, Kontakte und Kalender.",
+    "Simple email app nicely integrated with Files, Contacts and Calendar." : "Einfache E-Mail-App, gut integriert mit Dateien, Kontakten und Kalender.",
     "App recommendation: Tasks" : "App-Empfehlung: Tasks",
     "Sync tasks from various devices with your Nextcloud and edit them online." : "Synchronisieren Sie Aufgaben von verschiedenen Geräten mit Ihrer Nextcloud und bearbeiten Sie diese online.",
     "App recommendation: Deck" : "App-Empfehlung: Deck",
