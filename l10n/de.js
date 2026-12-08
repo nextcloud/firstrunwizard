@@ -25,7 +25,7 @@ OC.L10N.register(
     "Admin-configured folders shared by everyone in a group." : "Von der Administration konfigurierte Ordner, die mit jedem Gruppenmitglied geteilt werden.",
     "App recommendation: Whiteboard" : "App-Empfehlung: Whiteboard",
     "Create and share whiteboards with others and collaborate in real-time." : "Erstellen und teilen von Whiteboards mit anderen und Zusammenarbeit in Echtzeit.",
-    "Connect your calendar" : "Verbinde deinen Kalender ",
+    "Connect your calendar" : "Verbinde deinen Kalender",
     "Connect your contacts" : "Verbinde deine Kontakte",
     "Access files via WebDAV" : "Greife auf Dateien über WebDAV zu",
     "Download macOS/iOS configuration profile" : "Konfigurationsprofil für macOS/iOS herunterladen",
