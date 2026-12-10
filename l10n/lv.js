@@ -11,6 +11,7 @@ OC.L10N.register(
     "Desktop client" : "Darbvirsmas klients",
     "iOS app" : "iOS lietotne",
     "About & What's new" : "Par un kas jauns",
+    "Go to previous page" : "Doties uz iepriekšējo lapu",
     "Close" : "Aizvērt",
     "More about Nextcloud" : "Vairāk par Nextcloud",
     "Explore more apps ↗" : "Izpētīt vairāk lietotņu ↗",
