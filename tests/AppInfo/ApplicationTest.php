@@ -50,6 +50,6 @@ class ApplicationTest extends TestCase {
 	#[\PHPUnit\Framework\Attributes\DataProvider('dataContainerQuery')]
 	public function testContainerQuery(string $service, string $expected): void {
 		$app = new Application();
-		$this->assertInstanceOf($expected, $app->getContainer()->query($service));
+		$this->assertInstanceOf($expected, $app->getContainer()->get($service));
 	}
 }
