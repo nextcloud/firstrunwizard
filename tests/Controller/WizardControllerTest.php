@@ -27,6 +27,7 @@ class WizardControllerTest extends TestCase {
 	protected IUserConfig&MockObject $config;
 
 	protected function setUp(): void {
+		parent::setUp();
 		$this->config = $this->createMock(IUserConfig::class);
 	}
 

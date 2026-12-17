@@ -5,6 +5,7 @@
 		}
 	},
 	"require-dev": {
-		"rector/rector": "^2.0"
+		"nextcloud/rector": "^0.6.0",
+		"rector/rector": "^2.9.2"
 	}
 }

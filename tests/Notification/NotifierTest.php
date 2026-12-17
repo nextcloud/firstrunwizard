@@ -32,6 +32,7 @@ class NotifierTest extends TestCase {
 	protected IL10N&MockObject $l;
 
 	protected function setUp(): void {
+		parent::setUp();
 		$this->manager = $this->createMock(IManager::class);
 		$this->userManager = $this->createMock(IUserManager::class);
 		$this->urlGenerator = $this->createMock(IURLGenerator::class);
