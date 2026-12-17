@@ -37,10 +37,6 @@ class UserLoggedInListener implements IEventListener {
 
 	#[Override]
 	public function handle(Event $event): void {
-		if (!$event instanceof UserLoggedInEvent) {
-			return;
-		}
-
 		if (!$this->appConfig->getAppValueBool('wizard_enabled', true)) {
 			return;
 		}
