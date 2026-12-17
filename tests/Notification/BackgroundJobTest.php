@@ -25,6 +25,7 @@ class BackgroundJobTest extends TestCase {
 	protected BackgroundJob $job;
 
 	protected function setUp(): void {
+		parent::setUp();
 		$this->timeFactory = $this->createMock(ITimeFactory::class);
 		$this->notificationManager = $this->createMock(IManager::class);
 		$this->job = new BackgroundJob(
