@@ -3,5 +3,4 @@
  - SPDX-FileCopyrightText: 2016 Nextcloud GmbH and Nextcloud contributors
  - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
-<files psalm-version="5.22.2@d768d914152dbbf3486c36398802f74e80cfde48">
-</files>
+<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5"/>

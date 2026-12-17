@@ -25,10 +25,6 @@ class AppEnabledListener implements IEventListener {
 
 	#[Override]
 	public function handle(Event $event): void {
-		if (!$event instanceof AppEnableEvent) {
-			return;
-		}
-
 		$this->appHint->dismissNotification($event->getAppID());
 	}
 }
