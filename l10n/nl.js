@@ -3,7 +3,7 @@ OC.L10N.register(
     {
     "First run wizard" : "Wizard voor de eerste start",
     "Add your profile information! For example your email is needed to receive notifications." : "Voeg je profielinformatie toe! Je e-mailadres is bijvoorbeeld nodig om meldingen te ontvangen.",
-    "Add your profile information! For example your email is needed to receive notifications and reset your password." : "Voeg je profielinformatie toe! Je e-mailadres is bijvoorbeeld nodig om meldingen te ontvangen en je wachtwoord te herstellen.",
+    "Add your profile information! For example your email is needed to receive notifications and reset your password." : "Voeg je profielinformatie toe! Je e-mailadres is bijvoorbeeld nodig om meldingen te ontvangen en je wachtwoord opnieuw in te stellen.",
     "Add your profile information! Set a profile picture and full name for easier recognition across all features." : "Voeg profielinformatie toe! Stel een profielfoto in en voer je volledige naam in voor makkelijkere herkenning in alle functies.",
     "Add your profile information! Set a full name for easier recognition across all features." : "Voeg profielinformatie toe! Voer je volledige naam in voor makkelijkere herkenning in alle functies.",
     "Add your profile information! Set a profile picture for easier recognition across all features." : "Voeg profielinformatie toe! Stel een profielfoto in voor makkelijkere herkenning in alle functies.",
@@ -22,7 +22,7 @@ OC.L10N.register(
     "App recommendation: Recognize" : "Appaanbeveling: Recognize",
     "Smart media tagging for Nextcloud" : "Slimme medialabeling voor Nextcloud",
     "App recommendation: Group folders" : "Appaanbeveling: Groepsmappen",
-    "Admin-configured folders shared by everyone in a group." : "Door de beheerder ingestelde mappen die met iedereen in een groep worden gedeeld.",
+    "Admin-configured folders shared by everyone in a group." : "Door de beheerder geconfigureerde mappen die met iedereen in een groep worden gedeeld.",
     "App recommendation: Whiteboard" : "Aanbevolen app: Whiteboard",
     "Create and share whiteboards with others and collaborate in real-time." : "Maak whiteboards, deel ze met anderen en werk er in realtime samen aan.",
     "Connect your calendar" : "Je agenda koppelen",
