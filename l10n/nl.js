@@ -110,7 +110,7 @@ OC.L10N.register(
     "Share on social media" : "Delen op sociale media",
     "Get started!" : "Aan de slag!",
     "Growing sovereignty: new federation features, improved data export and import" : "Meer soevereiniteit: nieuwe federatiefuncties, verbeterde export en import van gegevens",
-    "Nextcloud Talk: live translations, pinned messages, scheduling" : "Nextcloud Talk: livevertalingen, vastgezette berichten, plannen",
+    "Nextcloud Talk: live translations, pinned messages, scheduling" : "Nextcloud Talk: livevertalingen, vastgemaakte berichten, plannen",
     "Office document comparison" : "Documenten vergelijken in Office",
     "Whiteboard: comments, reactions, timers" : "Whiteboard: opmerkingen, reacties, timers",
     "Nextcloud Assistant performance upgrade and AI labeling" : "Snellere Nextcloud Assistent en labels voor AI-inhoud",
