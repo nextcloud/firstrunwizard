@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Desktop client" : "Desktop-Programm",
     "iOS app" : "iOS-App",
+    "Go to previous page" : "Op déi vireg Säit goen",
     "Close" : "Zoumaachen",
     "Skip" : "Iwwersprangen",
     "Privacy" : "Dateschutz",
