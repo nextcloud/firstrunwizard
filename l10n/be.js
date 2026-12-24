@@ -12,6 +12,7 @@ OC.L10N.register(
     "App recommendation: Tasks" : "Рэкамендаваная праграма: Заданні",
     "Sync tasks from various devices with your Nextcloud and edit them online." : "Сінхранізуйце заданні з розных прылад з Nextcloud і рэдагуйце іх у сетцы.",
     "iOS app" : "Праграма для iOS",
+    "Go to previous page" : "Перайсці на папярэднюю старонку",
     "Close" : "Закрыць",
     "Be a part of the community that helps build, design, translate and promote Nextcloud!" : "Станьце часткай супольнасці, якая дапамагае ствараць, праектаваць, перакладаць і прасоўваць Nextcloud!",
     "Calendar and contacts ↗" : "Каляндар і кантакты",

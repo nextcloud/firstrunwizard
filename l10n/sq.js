@@ -10,6 +10,7 @@ OC.L10N.register(
     "Access files via WebDAV" : "Hyni në kartela përmes WebDAV-it",
     "Desktop client" : "Klient për desktop",
     "iOS app" : "Aplikacion iOS",
+    "Go to previous page" : "Shko te faqja e mëparshme",
     "Close" : "Mbylleni",
     "Skip" : "Kalo",
     "Privacy" : "Privatësi",
