@@ -8,6 +8,7 @@ OC.L10N.register(
     "Access files via WebDAV" : "Acceda a sus archivos vía WebDAV",
     "Desktop client" : "Cliente de escritorio",
     "iOS app" : "Aplicación iOS",
+    "Go to previous page" : "Ir a la página anterior",
     "Close" : "Cerrar",
     "Skip" : "Saltar",
     "Community" : "Comunidad",
