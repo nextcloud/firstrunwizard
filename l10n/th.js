@@ -5,6 +5,7 @@ OC.L10N.register(
     "Access files via WebDAV" : "เข้าถึงไฟล์ผ่าน WebDAV",
     "Desktop client" : "ไคลเอ็นต์เดสก์ทอป",
     "iOS app" : "แอป iOS",
+    "Go to previous page" : "ไปยังหน้าก่อนหน้า",
     "Close" : "ปิด",
     "Download For Windows, Mac OS and Linux." : "ดาวน์โหลดสำหรับ Windows, Mac OS และ Linux",
     "Connect your calendar and contacts with your devices." : "เชื่อมต่อปฏิทินและรายชื่อติดต่อของคุณเข้ากับอุปกรณ์ต่าง ๆ ของคุณ",

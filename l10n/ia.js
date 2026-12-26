@@ -8,6 +8,7 @@ OC.L10N.register(
     "Access files via WebDAV" : "Accede a files via WebDAV",
     "Desktop client" : "Cliente de Scriptorio",
     "iOS app" : "Application iOS",
+    "Go to previous page" : "Va al pagina precedente",
     "Close" : "Clauder",
     "Get the apps to sync your files" : "Obtene le applicationes pro synchronisar tu files",
     "Server address" : "Adresse de servitor"
