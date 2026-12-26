@@ -16,6 +16,7 @@ OC.L10N.register(
     "Desktop client" : "לקוח לשולחן עבודה",
     "iOS app" : "יישומון iOS",
     "A welcome and introduction wizard for Nextcloud" : "אשף קבלת פנים והיכרות ל־Nextcloud",
+    "Go to previous page" : "מעבר לעמוד הקודם",
     "Close" : "סגירה",
     "Skip" : "דלג",
     "Privacy" : "פרטיות",

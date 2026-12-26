@@ -27,6 +27,7 @@ OC.L10N.register(
     "Desktop client" : "Máy khách để bàn",
     "iOS app" : "Ứng dụng IOS",
     "A welcome and introduction wizard for Nextcloud" : "Trình hướng dẫn chào mừng và giới thiệu",
+    "Go to previous page" : "Đến trang trước",
     "Close" : "Đóng",
     "Welcome to {cloudName}!" : "Chào mừng đến với {cloudName}!",
     "Skip" : "Bỏ qua",
