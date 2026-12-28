@@ -75,7 +75,7 @@ OC.L10N.register(
     "Find out more on the blog" : "在部落格上尋找更多資訊",
     "Read the Nextcloud Hub {version} blog" : "閱讀 Nextcloud Hub {version} 部落格",
     "Share your opinion about Nextcloud Hub {version}" : "分享您對 Nextcloud Hub {version} 的看法",
-    "Share via email" : "透過電郵分享",
+    "Share via email" : "透過電子郵件分享",
     "Share on {socialMedia}" : "在 {socialMedia} 上分享",
     "New in Nextcloud Hub {version}" : "Nextcloud Hub {version} 中的新增功能",
     "Connect other apps to {productName}" : "將其他應用程式連結到 {productName}",
