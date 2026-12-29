@@ -110,11 +110,6 @@ class Personal implements ISettings {
 				'name' => $this->l->t('Download Euro-Office desktop editor'),
 				'image' => $this->urlGenerator->imagePath('core', 'nextcloud-office.svg'),
 			],
-			'libreoffice' => [
-				'href' => 'https://www.libreoffice.org/download/',
-				'name' => $this->l->t('Download LibreOffice desktop editor'),
-				'image' => $this->urlGenerator->imagePath('core', 'libreoffice.svg'),
-			],
 			'collabora' => [
 				'href' => 'https://www.collaboraoffice.com/collabora-office/',
 				'name' => $this->l->t('Download Collabora Office desktop editor'),
