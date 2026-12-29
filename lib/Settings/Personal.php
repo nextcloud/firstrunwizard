@@ -107,8 +107,8 @@ class Personal implements ISettings {
 		return [
 			'nextcloud' => [
 				'href' => 'https://nextcloud.com/office/',
-				'name' => $this->l->t('Download Euro-Office desktop editor'),
-				'image' => $this->urlGenerator->imagePath('core', 'nextcloud-office.svg'),
+				'name' => $this->l->t('Download Nextcloud Office desktop editor, powered by Euro-Office'),
+				'image' => $this->urlGenerator->imagePath('firstrunwizard', 'nextcloud-office.svg'),
 			],
 			'collabora' => [
 				'href' => 'https://www.collaboraoffice.com/collabora-office/',
