@@ -48,6 +48,12 @@ SPDX-FileCopyrightText = "2024 Nextcloud GmbH"
 SPDX-License-Identifier = "LicenseRef-NextcloudTrademarks"
 
 [[annotations]]
+path = "img/nextcloud-office.svg"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Google LLC (icon: Material Symbols), 2026 Nextcloud GmbH (Name/Text)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
 path = "img/apps/spreed.svg"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2019 Nextcloud GmbH"
