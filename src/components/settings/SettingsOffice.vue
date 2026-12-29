@@ -23,6 +23,7 @@ const { office } = loadState<InitialState>('firstrunwizard', 'links')
 <template>
 	<NcSettingsSection
 		class="settings-office"
+		:class="[$style.section]"
 		:name="t('firstrunwizard', 'Get office editing on your desktop')"
 		:description="t('firstrunwizard', 'Edit office documents on your desktop, available for all major platforms at zero cost.')">
 		<ul :class="$style.list" :aria-label="t('firstrunwizard', 'Office desktop editors')">
@@ -46,6 +47,11 @@ const { office } = loadState<InitialState>('firstrunwizard', 'links')
 </template>
 
 <style module>
+/* Last section of this form, but always followed by the forms of other apps */
+.section {
+	border-bottom: 1px solid var(--color-border);
+}
+
 .list {
 	display: flex;
 	flex-direction: row;

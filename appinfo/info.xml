@@ -32,6 +32,7 @@ The First run wizard can be customized to meet specific design goals, or to chan
 
 	<settings>
 		<personal>OCA\FirstRunWizard\Settings\Personal</personal>
+		<personal>OCA\FirstRunWizard\Settings\PersonalApps</personal>
 	</settings>
 
 	<navigations>

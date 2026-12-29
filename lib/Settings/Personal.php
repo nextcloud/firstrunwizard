@@ -12,7 +12,6 @@ use OCP\AppFramework\Services\IInitialState;
 use OCP\Defaults;
 use OCP\IConfig;
 use OCP\IL10N;
-use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\Settings\ISettings;
 use Override;
@@ -25,38 +24,11 @@ class Personal implements ISettings {
 		private readonly Defaults $defaults,
 		private readonly IInitialState $initialState,
 		private readonly IL10N $l,
-		private readonly IRequest $request,
 	) {
 	}
 
 	#[Override]
 	public function getForm(): TemplateResponse {
-		$apps = [
-			'calendar' => [
-				'label' => $this->l->t('Connect your calendar'),
-				'link' => $this->urlGenerator->linkToDocs('user-sync-calendars'),
-				'image' => $this->urlGenerator->imagePath('core', 'places/calendar.svg'),
-			],
-			'contacts' => [
-				'label' => $this->l->t('Connect your contacts'),
-				'link' => $this->urlGenerator->linkToDocs('user-sync-contacts'),
-				'image' => $this->urlGenerator->imagePath('core', 'places/contacts.svg'),
-			],
-			'webdav' => [
-				'label' => $this->l->t('Access files via WebDAV'),
-				'link' => $this->urlGenerator->linkToDocs('user-webdav'),
-				'image' => $this->urlGenerator->imagePath('files', 'folder.svg'),
-			],
-		];
-		if ($this->request->getServerProtocol() === 'https') {
-			$apps['mac'] = [
-				'label' => $this->l->t('Download macOS/iOS configuration profile'),
-				'link' => $this->urlGenerator->linkToRemote('dav') . 'provisioning/apple-provisioning.mobileconfig',
-				'image' => $this->urlGenerator->imagePath('core', 'actions/settings.svg'),
-			];
-		}
-
-		$this->initialState->provideInitialState('apps', $apps);
 		$this->initialState->provideInitialState('links', [
 			'clients' => $this->getClientLinks(),
 			'office' => $this->getOfficeLinks(),

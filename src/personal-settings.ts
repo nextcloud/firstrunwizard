@@ -5,6 +5,7 @@
 
 import { createApp } from 'vue'
 import PersonalSettings from './views/PersonalSettings.vue'
+import PersonalSettingsApps from './views/PersonalSettingsApps.vue'
 
-const app = createApp(PersonalSettings)
-app.mount('#firstrunwizard-settings')
+createApp(PersonalSettings).mount('#firstrunwizard-settings')
+createApp(PersonalSettingsApps).mount('#firstrunwizard-settings-apps')
