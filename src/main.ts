@@ -11,8 +11,9 @@ let vm: InstanceType<typeof FirstRunWizard>
  * Open the wizard and mount if needed.
  *
  * @param focusReturn - Where to return focus after the wizard is closed
+ * @param full - Show all pages, even if the user has already seen the wizard
  */
-export function open(focusReturn?: HTMLElement | SVGElement | string) {
+export function open(focusReturn?: HTMLElement | SVGElement | string, full = false) {
 	if (vm === undefined) {
 		const el = document.createElement('div')
 		el.id = 'firstrunwizard'
@@ -20,5 +21,5 @@ export function open(focusReturn?: HTMLElement | SVGElement | string) {
 		vm = createApp(FirstRunWizard)
 			.mount(el) as InstanceType<typeof FirstRunWizard>
 	}
-	vm.open(focusReturn)
+	vm.open(focusReturn, full)
 }

@@ -4,15 +4,20 @@
 -->
 
 <script setup lang="ts">
+import type { IPage } from '../../pages.ts'
+
 import { mdiChevronRight } from '@mdi/js'
 import { t } from '@nextcloud/l10n'
 import { imagePath } from '@nextcloud/router'
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
+import PageIndicator from '../PageIndicator.vue'
 
-const emit = defineEmits<{
-	(e: 'next'): void
+const currentIndex = defineModel<number>({ required: true })
+
+defineProps<{
+	pages: IPage[]
 }>()
 
 const videoMp4 = imagePath('firstrunwizard', 'nextcloudHub.mp4')
@@ -21,6 +26,7 @@ const videoFallbackImagePre = imagePath('firstrunwizard', 'nextcloudHub-preload.
 const videoFallbackImage = imagePath('firstrunwizard', 'nextcloudHub.webp') // best visual fallback image of the video
 const videoFallbackText = t('firstrunwizard', 'Welcome to {cloudName}!', { cloudName: window.OC.theme.name })
 
+const wrapper = useTemplateRef('wrapper')
 const videoElement = useTemplateRef('video')
 
 const autoPlayDisabled = ref(false)
@@ -29,6 +35,11 @@ const canSkip = ref(false)
 const videoPoster = computed(() => (autoPlayDisabled.value || videoStarted.value) ? videoFallbackImage : videoFallbackImagePre)
 
 onMounted(() => {
+	// When going back the focused element is gone, but it is needed for keyboard navigation
+	if (!document.activeElement || document.activeElement === document.body) {
+		wrapper.value?.focus({ preventScroll: true })
+	}
+
 	autoPlayDisabled.value = 'getAutoplayPolicy' in navigator
 		// @ts-expect-error -- firefox experimental API
 		&& navigator.getAutoplayPolicy(videoElement.value) === 'disallowed'
@@ -55,12 +66,12 @@ onMounted(() => {
  * Handle video has ended
  */
 function handleEnded() {
-	emit('next')
+	currentIndex.value = 0
 }
 </script>
 
 <template>
-	<div :class="$style.introAnimation">
+	<div ref="wrapper" :class="$style.introAnimation" tabindex="-1">
 		<video
 			ref="video"
 			:class="$style.introAnimation__video"
@@ -74,6 +85,11 @@ function handleEnded() {
 			<source :src="videoMp4" type="video/mp4">
 			{{ videoFallbackText }}
 		</video>
+		<PageIndicator
+			v-model="currentIndex"
+			:class="$style.introAnimation__dots"
+			:pages
+			onVideo />
 		<NcButton
 			v-if="canSkip"
 			:class="$style.introAnimation__skipButton"
@@ -91,6 +107,15 @@ function handleEnded() {
 <style module>
 .introAnimation {
 	background-color: var(--color-primary-element);
+	outline: none;
+}
+
+.introAnimation__dots {
+	position: absolute;
+	inset-block-end: calc(3 * var(--default-grid-baseline));
+	inset-inline: 0;
+	margin-inline: auto;
+	width: fit-content;
 }
 
 .introAnimation__video {
@@ -98,6 +123,13 @@ function handleEnded() {
 	object-fit: cover;
 	height: 100%;
 	width: 100%;
+}
+
+/* Not enough space next to the skip button */
+@media (max-width: 512px) {
+	.introAnimation__dots {
+		inset-block-end: calc(var(--default-clickable-area) + 5 * var(--default-grid-baseline));
+	}
 }
 
 .introAnimation__skipButton {

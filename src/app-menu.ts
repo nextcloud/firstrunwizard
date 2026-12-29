@@ -19,8 +19,9 @@ document.addEventListener('DOMContentLoaded', function() {
 			event.preventDefault()
 			const { open } = await import('./main.ts')
 			const focusReturn = document.querySelector('[aria-controls="header-menu-user-menu"]') as HTMLElement | null
-			open(focusReturn ?? undefined)
-			window.OC.hideMenus(() => false)
+			// The user asked for it, so show everything and not only what is new
+			open(focusReturn ?? undefined, true)
+			window.OC.hideMenus?.(() => false)
 		})
 	}
 

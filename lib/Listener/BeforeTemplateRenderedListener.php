@@ -11,6 +11,7 @@ namespace OCA\FirstRunWizard\Listener;
 
 use OCA\FirstRunWizard\AppInfo\Application;
 use OCA\FirstRunWizard\Constants;
+use OCP\App\IAppManager;
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Services\IInitialState;
@@ -18,6 +19,8 @@ use OCP\Config\IUserConfig;
 use OCP\Defaults;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
+use OCP\IAppConfig as IGlobalAppConfig;
+use OCP\IAvatarManager;
 use OCP\IConfig;
 use OCP\IUser;
 use OCP\IUserSession;
@@ -36,6 +39,9 @@ class BeforeTemplateRenderedListener implements IEventListener {
 		private readonly IUserSession $userSession,
 		private readonly IInitialState $initialState,
 		private readonly Defaults $theming,
+		private readonly IAppManager $appManager,
+		private readonly IAvatarManager $avatarManager,
+		private readonly IGlobalAppConfig $globalAppConfig,
 	) {
 	}
 
@@ -55,7 +61,8 @@ class BeforeTemplateRenderedListener implements IEventListener {
 
 			// If current is newer then last seen we activate the wizard
 			if (version_compare(Constants::CHANGELOG_VERSION, $lastSeenVersion, '>')) {
-				Util::addScript(Application::APP_ID, Application::APP_ID . '-activate');
+				// Loaded before all other apps, so that the dashboard can be hidden before it is rendered
+				Util::addInitScript(Application::APP_ID, Application::APP_ID . '-activate');
 			}
 
 			// If the user was already seen before (compatibility with older wizard versions where the value was 1)
@@ -82,5 +89,26 @@ class BeforeTemplateRenderedListener implements IEventListener {
 			'ios',
 			$this->systemConfig->getSystemValueString('customclient_ios', $this->theming->getiOSClientUrl())
 		);
+
+		// Live onboarding state for the "Get set up" checklist: which profile
+		// basics are already done, so the wizard can tick them off.
+		// Generated placeholder avatars do not count as a profile picture.
+		$avatar = $this->avatarManager->getAvatar($user->getUID());
+		$this->initialState->provideInitialState('onboarding', [
+			'displayName' => $user->getDisplayName(),
+			'hasAvatar' => $avatar->exists() && $avatar->isCustomAvatar(),
+			'hasName' => $user->getDisplayName() !== $user->getUID(),
+			'hasEmail' => ($user->getEMailAddress() ?? '') !== '',
+			'canChangeAvatar' => $user->canChangeAvatar(),
+			'canChangeName' => $user->canChangeDisplayName(),
+		]);
+
+		// State for the "Make it yours" page, which uses the API of the theming app
+		$this->initialState->provideInitialState('look', [
+			'enabled' => $this->appManager->isEnabledForUser('theming', $user)
+				&& !$this->globalAppConfig->getValueBool('theming', 'disable-user-theming'),
+			'canChangeMode' => $this->systemConfig->getSystemValueString('enforce_theme', '') === '',
+			'background' => $this->userConfig->getValueString($user->getUID(), 'theming', 'background_image', 'default'),
+		]);
 	}
 }
