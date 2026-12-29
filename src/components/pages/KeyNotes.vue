@@ -4,15 +4,40 @@
 -->
 
 <script setup lang="ts">
-import { mdiAccountGroup, mdiBriefcaseCheck, mdiLock, mdiSwapHorizontal } from '@mdi/js'
 import { translate as t } from '@nextcloud/l10n'
-import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
+import { ref } from 'vue'
+import AnimatedIcon from '../AnimatedIcon.vue'
 import InfoCard from '../InfoCard.vue'
 import WizardPage from '../WizardPage.vue'
 
 defineProps<{
 	scrollerClasses?: string | string[] | Record<string, boolean>
 }>()
+
+const aspects = [
+	{
+		icon: 'privacy',
+		title: t('firstrunwizard', 'Privacy'),
+		subtitle: t('firstrunwizard', 'Host your data and files where you decide.'),
+	},
+	{
+		icon: 'productivity',
+		title: t('firstrunwizard', 'Productivity'),
+		subtitle: t('firstrunwizard', 'Collaborate and communicate across any platform.'),
+	},
+	{
+		icon: 'interoperability',
+		title: t('firstrunwizard', 'Interoperability'),
+		subtitle: t('firstrunwizard', 'Import and export anything you want with open standards.'),
+	},
+	{
+		icon: 'community',
+		title: t('firstrunwizard', 'Community'),
+		subtitle: t('firstrunwizard', 'Enjoy constant improvements from a thriving open-source community.'),
+	},
+] as const
+
+const replay = ref(aspects.map(() => 0))
 
 const versionNumber = t('firstrunwizard', 'This Nextcloud is on version {version}', { version: window.OC.config.versionstring })
 </script>
@@ -22,24 +47,15 @@ const versionNumber = t('firstrunwizard', 'This Nextcloud is on version {version
 		:scrollerClasses="scrollerClasses"
 		:title="t('firstrunwizard', 'A collaboration platform that puts you in control')">
 		<InfoCard
-			:title="t('firstrunwizard', 'Privacy')"
-			:subtitle="t('firstrunwizard', 'Host your data and files where you decide.')">
-			<NcIconSvgWrapper :class="$style.icon" inline :path="mdiLock" />
-		</InfoCard>
-		<InfoCard
-			:title="t('firstrunwizard', 'Productivity')"
-			:subtitle="t('firstrunwizard', 'Collaborate and communicate across any platform.')">
-			<NcIconSvgWrapper :class="$style.icon" inline :path="mdiBriefcaseCheck" />
-		</InfoCard>
-		<InfoCard
-			:title="t('firstrunwizard', 'Interoperability')"
-			:subtitle="t('firstrunwizard', 'Import and export anything you want with open standards.')">
-			<NcIconSvgWrapper :class="$style.icon" inline :path="mdiSwapHorizontal" />
-		</InfoCard>
-		<InfoCard
-			:title="t('firstrunwizard', 'Community')"
-			:subtitle="t('firstrunwizard', 'Enjoy constant improvements from a thriving open-source community.')">
-			<NcIconSvgWrapper :class="$style.icon" inline :path="mdiAccountGroup" />
+			v-for="aspect, index of aspects"
+			:key="aspect.icon"
+			:class="$style.aspect"
+			:revealIndex="index"
+			:title="aspect.title"
+			:subtitle="aspect.subtitle"
+			@mouseenter="replay[index]! += 1">
+			<!-- A new key restarts the animation -->
+			<AnimatedIcon :key="replay[index]" :name="aspect.icon" />
 		</InfoCard>
 
 		<p :class="$style.version">
@@ -49,8 +65,9 @@ const versionNumber = t('firstrunwizard', 'This Nextcloud is on version {version
 </template>
 
 <style module>
-.icon {
-	margin-block: calc((1lh - 20px) / 2);
+/* Align the headings of cards with a different amount of text */
+.aspect > :last-child {
+	justify-content: start;
 }
 
 .version {

@@ -9,9 +9,10 @@ import type { IPage } from '../pages.ts'
 import { mdiArrowLeft, mdiArrowRight, mdiClose } from '@mdi/js'
 import { translate as t } from '@nextcloud/l10n'
 import { imagePath } from '@nextcloud/router'
-import { computed, ref, useCssModule, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, useCssModule, useTemplateRef, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
+import PageIndicator from './PageIndicator.vue'
 
 const currentIndex = defineModel<number>({ required: true })
 
@@ -21,6 +22,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
 	close: []
+	tour: []
 }>()
 
 /**
@@ -72,6 +74,24 @@ watch(() => currentIndex.value, (newPage, oldPage) => {
 	}
 })
 
+const wrapper = useTemplateRef('wrapper')
+
+/**
+ * The focused button might be gone on the next page.
+ * Keep the focus within the wizard, otherwise keyboard navigation would stop working.
+ */
+async function restoreFocus() {
+	await nextTick()
+	const active = document.activeElement
+	if (!active || active === document.body || active.closest('[data-wizard-page]')) {
+		wrapper.value?.focus({ preventScroll: true })
+	}
+}
+
+// The close button of the intro has the focus, but it is about to be hidden
+onMounted(() => wrapper.value?.focus({ preventScroll: true }))
+watch(currentIndex, restoreFocus)
+
 /**
  * Move to page with given ID
  *
@@ -83,13 +103,18 @@ function goToPage(pageId: string) {
 		emit('close')
 		return
 	}
+	if (pageId === 'tour') {
+		// special case: close the wizard and explain the page behind it
+		emit('tour')
+		return
+	}
 	const id = props.pages.findIndex((page) => page.id === pageId)
 	currentIndex.value = id
 }
 </script>
 
 <template>
-	<div :class="$style.wrapper">
+	<div ref="wrapper" :class="$style.wrapper" tabindex="-1">
 		<!-- The "wave" background for the logo on the first page-->
 		<Transition
 			:enterClass="waveTransitionClasses.enter"
@@ -135,8 +160,11 @@ function goToPage(pageId: string) {
 			:enterActiveClass="transitionClasses.active"
 			:leaveActiveClass="transitionClasses.active"
 			:leaveToClass="transitionClasses.leave">
-			<component :is="currentPage.component" :scrollerClasses="isFirstPage ? $style.first_page_scroller : ''" />
+			<component :is="currentPage.component" data-wizard-page :scrollerClasses="isFirstPage ? $style.first_page_scroller : ''" />
 		</Transition>
+
+		<!-- Page indicator -->
+		<PageIndicator v-model="currentIndex" :class="$style.dots" :pages />
 
 		<!-- Next button(s) -->
 		<div :class="$style.button_wrapper">
@@ -159,13 +187,14 @@ function goToPage(pageId: string) {
 <style module lang="scss">
 .wrapper {
 	position: relative;
+	outline: none;
 	overflow: hidden;
 	padding: calc(var(--default-grid-baseline) * 5);
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 	width: 100%;
-	min-height: min(590px, calc(100dvh - 2 * var(--header-height)));
+	min-height: min(680px, calc(100dvh - 2 * var(--header-height)));
 }
 
 .background_circle {
@@ -185,6 +214,10 @@ function goToPage(pageId: string) {
 	width: 100%;
 	height: 10px;
 	background-color: var(--color-primary-element);
+}
+
+.dots {
+	margin-block: calc(2 * var(--default-grid-baseline));
 }
 
 .button_back {
@@ -240,27 +273,42 @@ function goToPage(pageId: string) {
  * The transition classes
  */
 .slide-active {
-	transition: all .2s;
+	/* A springy easing with a little overshoot so pages settle with bounce.
+	   `all` (not just transform/opacity) so the first-page "wave" top still animates. */
+	transition: all .42s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .slide-left-enter {
 	opacity: 0;
-	transform: translateX(30%);
+	transform: translateX(44px) scale(.96);
 }
 
 .slide-left-leave-to {
 	opacity: 0;
-	transform: translateX(-30%);
+	transform: translateX(-44px) scale(.96);
 }
 
 .slide-right-enter {
 	opacity: 0;
-	transform: translateX(-30%);
+	transform: translateX(-44px) scale(.96);
 }
 
 .slide-right-leave-to {
 	opacity: 0;
-	transform: translateX(30%);
+	transform: translateX(44px) scale(.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.slide-active {
+		transition: opacity .15s linear;
+	}
+
+	.slide-left-enter,
+	.slide-left-leave-to,
+	.slide-right-enter,
+	.slide-right-leave-to {
+		transform: none;
+	}
 }
 
 .slide-up-enter {
