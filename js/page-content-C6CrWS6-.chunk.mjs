@@ -1,0 +1,2 @@
+const s="first-run-wizard-active",t="first-run-wizard-finished";let i;function o(){window.clearTimeout(i),document.body.classList.remove(t),document.body.classList.add(s)}function e(){document.body.classList.contains(s)&&(document.body.classList.replace(s,t),i=window.setTimeout(()=>document.body.classList.remove(t),1800))}export{o as h,e as r};
+//# sourceMappingURL=page-content-C6CrWS6-.chunk.mjs.map
