@@ -6,7 +6,13 @@ OC.L10N.register(
     "Simple email app nicely integrated with Files, Contacts and Calendar." : "Aplikasi e-mel ringkas yang disepadukan dengan baik dengan Fail, Kenalan dan Kalendar.",
     "Go to previous page" : "Pergi ke halaman sebelumnya",
     "Close" : "Tutup",
+    "Your files" : "Fail anda",
+    "Back" : "Kembali",
+    "Done" : "Selesai",
+    "Next" : "Seterusnya",
+    "Connect" : "Berhubung",
     "Skip" : "Langkau",
+    "Default" : "Lalai",
     "Server address" : "Alamat pelayan"
 },
 "nplurals=1; plural=0;");
