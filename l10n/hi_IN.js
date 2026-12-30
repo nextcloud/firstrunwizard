@@ -6,7 +6,12 @@ OC.L10N.register(
     "Simple email app nicely integrated with Files, Contacts and Calendar." : "फ़ाइलें, संपर्क और कैलेंडर के साथ अच्छी तरह एकीकृत सरल ईमेल ऐप।",
     "Go to previous page" : "पिछले पेज पर जाएँ",
     "Close" : "Close",
+    "Your files" : "आपकी फ़ाइलें",
+    "Back" : "वापस",
+    "Done" : "हो गया",
+    "Next" : "आगे",
     "Skip" : "छोड़ें",
+    "Default" : "डिफ़ॉल्ट",
     "Server address" : "सर्वर का पता"
 },
 "nplurals=2; plural=(n != 1);");
