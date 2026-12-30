@@ -3,9 +3,15 @@
     "iOS app" : "iOS-App",
     "Go to previous page" : "Op déi vireg Säit goen",
     "Close" : "Zoumaachen",
+    "Back" : "Zréck",
+    "Done" : "Fäerdeg",
+    "Next" : "Weider",
+    "Connect" : "Verbannen",
     "Skip" : "Iwwersprangen",
     "Privacy" : "Dateschutz",
     "Community" : "Communautéit",
+    "Light" : "Hell",
+    "Default" : "Standard",
     "Get the apps to sync your files" : "D'Apps op Fichieren syncen",
     "Server address" : "Server-Adress"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
