@@ -10,6 +10,8 @@ OC.L10N.register(
     "Back" : "Kembali",
     "Done" : "Selesai",
     "Next" : "Seterusnya",
+    "App Store" : "Gedung Aplikasi",
+    "Download" : "Muat turun",
     "Connect" : "Berhubung",
     "Skip" : "Langkau",
     "Default" : "Lalai",

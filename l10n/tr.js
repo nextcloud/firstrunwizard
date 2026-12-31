@@ -74,6 +74,7 @@ OC.L10N.register(
     "Dark" : "Koyu",
     "Default" : "Varsayılan",
     "Globe" : "Küre",
+    "Background" : "Arka plan",
     "Nextcloud Hub {version} release" : "Nextcloud Merkez {version} yayınlandı",
     "Read more about it on the Nextcloud Hub {version} blog" : "Nextcloud Merkez {version} günlüğünden ayrıntılı bilgi alın",
     "Find out more on the blog" : "Günlüğümüzden ayrıntılı bilgi alabilirsiniz",
