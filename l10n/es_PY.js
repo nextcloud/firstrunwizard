@@ -12,8 +12,12 @@ OC.L10N.register(
     "Access files via WebDAV" : "Accede tus archivos vía WebDAV",
     "Go to previous page" : "Ir a la página anterior",
     "Close" : "Cerrar",
+    "Back" : "Atrás",
     "Next" : "Siguiente",
+    "Download" : "Descargar",
+    "Connect" : "Conectar",
     "Skip" : "Saltar",
+    "Dark" : "Oscuro",
     "Get the apps to sync your files" : "Obten las aplicaciones para sincronizar tus archivos",
     "Server address" : "Dirección del servidor",
     "Welcome" : "Bienvenido"

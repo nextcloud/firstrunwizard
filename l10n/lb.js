@@ -8,11 +8,13 @@ OC.L10N.register(
     "Back" : "Zréck",
     "Done" : "Fäerdeg",
     "Next" : "Weider",
+    "Download" : "Eroflueden",
     "Connect" : "Verbannen",
     "Skip" : "Iwwersprangen",
     "Privacy" : "Dateschutz",
     "Community" : "Communautéit",
     "Light" : "Hell",
+    "Dark" : "Däischter",
     "Default" : "Standard",
     "Get the apps to sync your files" : "D'Apps op Fichieren syncen",
     "Server address" : "Server-Adress"

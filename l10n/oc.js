@@ -11,10 +11,12 @@ OC.L10N.register(
     "Close" : "Plegar",
     "Your files" : "Vòstres fichièrs",
     "Next" : "Seguent",
+    "Download" : "Teledescargar",
     "Connect" : "Connectar",
     "Skip" : "Sautar",
     "Privacy" : "Confidencialitat",
     "Light" : "Clar",
+    "Dark" : "Escur",
     "Get the apps to sync your files" : "Obtenètz las aplicacions que vos permeton de sincronizar vòstres fichièrs",
     "Server address" : "Adreça del servidor",
     "Welcome" : "La benvenguda"

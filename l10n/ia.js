@@ -13,6 +13,8 @@ OC.L10N.register(
     "Back" : "Retro",
     "Done" : "Preste",
     "Next" : "Proxime",
+    "Download" : "Discargar",
+    "Connect" : "Connecter se",
     "Get the apps to sync your files" : "Obtene le applicationes pro synchronisar tu files",
     "Server address" : "Adresse de servitor"
 },
