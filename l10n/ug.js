@@ -70,6 +70,7 @@ OC.L10N.register(
     "Light" : "نۇر",
     "Dark" : "قاراڭغۇ",
     "Default" : "كۆڭۈلدىكى",
+    "Background" : "تەگلىك",
     "Nextcloud Hub {version} release" : "Nextcloud Hub {version} تارقىتىلدى",
     "Read more about it on the Nextcloud Hub {version} blog" : "بۇ توغرىلىق Nextcloud Hub {version} بىلوگىدا ئوقۇڭ",
     "Find out more on the blog" : "بىلوگدا تېخىمۇ كۆپ نەرسىلەرنى تېپىڭ",
