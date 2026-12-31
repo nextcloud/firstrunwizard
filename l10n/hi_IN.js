@@ -10,6 +10,8 @@ OC.L10N.register(
     "Back" : "वापस",
     "Done" : "हो गया",
     "Next" : "आगे",
+    "App Store" : "ऐप स्टोर",
+    "Download" : "डाउनलोड करें",
     "Skip" : "छोड़ें",
     "Default" : "डिफ़ॉल्ट",
     "Server address" : "सर्वर का पता"

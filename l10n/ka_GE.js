@@ -12,6 +12,7 @@ OC.L10N.register(
     "Access files via WebDAV" : "დაუკავშირდით ფაილებს WebDAV–ით",
     "Close" : "დახურვა",
     "Done" : "დასრულდა",
+    "Download" : "ჩამოტვირთვა",
     "Connect" : "დაკავშირება",
     "Skip" : "გამოტოვება",
     "Default" : "საწყისი პარამეტრები",
